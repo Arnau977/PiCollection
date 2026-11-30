@@ -67,6 +67,24 @@ const FALLBACK_EXTENSION: Record<ExtensionBridgeCaptureInput['mediaType'], strin
   video: '.mp4'
 }
 
+/**
+ * True when the bytes start like a file the library can show (PNG, JPEG,
+ * WebP, GIF, MP4/MOV, WebM). A site's hotlink protection can answer an image
+ * URL with an HTML page and a 200, which the extension would otherwise send
+ * on as the picture (Gelbooru did, 2026-11).
+ */
+export function looksLikeMedia(bytes: Buffer): boolean {
+  const ascii = (start: number, end: number): string => bytes.toString('latin1', start, end)
+  if (bytes.length < 4) return false
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return true // JPEG
+  if (bytes.readUInt32BE(0) === 0x89504e47) return true // PNG
+  if (bytes.readUInt32BE(0) === 0x1a45dfa3) return true // WebM (EBML)
+  if (ascii(0, 4) === 'GIF8') return true
+  if (ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') return true
+  // MP4/MOV: an ISO box type at offset 4 ('ftyp', or a bare QuickTime atom).
+  return ['ftyp', 'moov', 'mdat', 'wide', 'free', 'skip'].includes(ascii(4, 8))
+}
+
 function sanitizeFileName(name: string): string {
   return name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 100)
 }
@@ -195,6 +213,14 @@ export const extensionBridgeService = {
       throw new AppError('NO_SOURCE_FOLDER', 'Configure a source folder in PiCollection first.')
     }
 
+    const bytes = Buffer.from(input.fileDataBase64, 'base64')
+    if (!looksLikeMedia(bytes)) {
+      throw new AppError(
+        'NOT_MEDIA',
+        'The site sent something that is not an image or video (possibly a page blocking the download).'
+      )
+    }
+
     const siteDir = join(sourceFolder, 'Web Imports', sanitizeSiteName(input.sourceSite))
     await mkdir(siteDir, { recursive: true })
 
@@ -203,7 +229,7 @@ export const extensionBridgeService = {
       input.fileName.slice(0, input.fileName.length - extname(input.fileName).length)
     )
     const absolutePath = join(siteDir, `${Date.now()}-${baseName}${extension}`)
-    await writeFile(absolutePath, Buffer.from(input.fileDataBase64, 'base64'))
+    await writeFile(absolutePath, bytes)
 
     try {
       const duplicateCheck = await mediaService.checkDuplicate(absolutePath)

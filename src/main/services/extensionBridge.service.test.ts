@@ -30,6 +30,12 @@ function createdId(result: Awaited<ReturnType<typeof extensionBridgeService.capt
   return result.mediaId
 }
 
+/** A JPEG signature, so the bytes pass the media-content check. */
+const JPEG_BYTES = Buffer.concat([
+  Buffer.from([0xff, 0xd8, 0xff, 0xe0]),
+  Buffer.from('hello world')
+])
+
 let cleanup: () => Promise<void>
 let sourceDir = ''
 
@@ -37,7 +43,7 @@ function baseCapture(
   overrides: Record<string, unknown> = {}
 ): Parameters<typeof extensionBridgeService.capture>[0] {
   return {
-    fileDataBase64: Buffer.from('hello world').toString('base64'),
+    fileDataBase64: JPEG_BYTES.toString('base64'),
     fileName: 'post.jpg',
     mediaType: 'image',
     sourceUrl: 'https://example.com/post/1',
@@ -76,6 +82,18 @@ describe('extensionBridgeService.capture', () => {
     const files = await fs.readdir(join(sourceDir, 'Web Imports', 'danbooru'))
     expect(files).toHaveLength(1)
     expect(files[0]).toMatch(/post\.jpg$/)
+  })
+
+  it('refuses content that is not an image or video, such as a hotlink-protection page', async () => {
+    writeSourceFolder(sourceDir)
+    const html = Buffer.from('<!DOCTYPE html><html><title>post</title></html>').toString('base64')
+
+    await expect(
+      extensionBridgeService.capture(baseCapture({ fileDataBase64: html, fileName: 'post.png' }))
+    ).rejects.toMatchObject({ code: 'NOT_MEDIA' })
+
+    const files = await fs.readdir(join(sourceDir, 'Web Imports', 'danbooru')).catch(() => [])
+    expect(files).toHaveLength(0)
   })
 
   it('sanitizes a path-traversal sourceSite instead of escaping the source folder', async () => {
