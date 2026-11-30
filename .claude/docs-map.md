@@ -13,7 +13,7 @@ follow-up: update them in the same PR.
 | Layering, IPC surface, push channels, invariants (e.g. what pending excludes) | `CLAUDE.md` "Architecture", `docs/ARCHITECTURE.md` |
 | Moving or renaming a file that a doc cites | every doc citing it (the path check below finds them) |
 | Updater, release workflow, versioning | `docs/auto-update.md`, `README.md` "Releases & auto-update" |
-| The browser extension or its bridge contract | `docs/external-changes.md` here if edited from the extension; `C:\MyProjects\PiCollection_Capture\docs\external-changes.md` if this session edits the extension |
+| The browser extension or its bridge contract | `docs/external-changes.md` here if edited from the extension. Edits to the extension itself are commits in its own repo (git since 2026-11-03); its `docs/external-changes.md` is history only. Its `CLAUDE.md` maps its own files |
 | Verification, design or docs tooling (`.claude/`) | `CLAUDE.md` (Commands, UI/UX), the `pr-flow` and `cut-release` skills |
 
 ## Path check

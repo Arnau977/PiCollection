@@ -106,7 +106,7 @@ describe('extensionBridge.server', () => {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        fileDataBase64: Buffer.from('hello world').toString('base64'),
+        fileDataBase64: Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00]).toString('base64'),
         fileName: 'post.jpg',
         mediaType: 'image',
         sourceUrl: 'https://example.com/post/1',

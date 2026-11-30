@@ -19,6 +19,7 @@ import {
 const ERROR_STATUS: Record<string, number> = {
   NO_SOURCE_FOLDER: 409,
   DUPLICATE_MEDIA: 409,
+  NOT_MEDIA: 422,
   PAYLOAD_TOO_LARGE: 413
 }
 

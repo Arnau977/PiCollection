@@ -92,6 +92,10 @@ panel](tagging.md#from-the-source-site) when you tag the media.
 A picture you [deleted from the library](pending-and-discarded.md#discarded-files)
 before isn't saved again: the extension says so and offers **Save anyway**.
 
+If a site sends a web page instead of the picture (some sites block downloads
+that don't come from their own pages), the capture fails with an error rather
+than saving a broken file.
+
 **On Pixiv**: right-clicking a page of a multi-page post saves that page, and
 the popup offers **Save all N** to take every page (each becomes its own
 pending item). Tags come in English when Pixiv has a translation. Log in to
