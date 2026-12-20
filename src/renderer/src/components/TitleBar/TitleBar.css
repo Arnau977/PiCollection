@@ -10,7 +10,8 @@
   display: flex;
   align-items: center;
   padding: 0 var(--space-3);
-  background: var(--color-background);
+  background: var(--titlebar-bg);
+  border-bottom: 1px solid var(--border-color);
   -webkit-app-region: drag;
   app-region: drag;
   user-select: none;

@@ -3,10 +3,9 @@
 // Both sides read it: main sizes the overlay, the renderer the strip.
 export const TITLE_BAR_HEIGHT = 32
 
-// The window's background behind the strip and the caption buttons:
-// --color-background, and --color-text flattened onto it (they must be
-// opaque hex values for titleBarOverlay).
-export const TITLE_BAR_COLOR = '#17181d'
+// The strip's background behind the caption buttons: --titlebar-bg, and
+// --color-text flattened onto it (titleBarOverlay takes opaque hex values).
+export const TITLE_BAR_COLOR = '#0f1013'
 export const TITLE_BAR_SYMBOL_COLOR = '#ececE4'
 
 export function hasOwnTitleBar(platform: string): boolean {

@@ -28,6 +28,10 @@
   --color-background-soft: var(--ev-c-black-soft);
   --color-background-mute: var(--ev-c-black-mute);
   --color-surface: #1e1f26;
+  /* The Windows title strip: a shade darker than the sidebar and the pages,
+     so the part that drags the window reads as the frame. Keep it equal to
+     TITLE_BAR_COLOR (src/shared/titleBar.ts), the caption buttons' color. */
+  --titlebar-bg: #0f1013;
   --color-surface-2: #23242c;
   --color-surface-hover: #262832;
   --color-text: var(--ev-c-text-1);
