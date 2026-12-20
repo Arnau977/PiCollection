@@ -8,9 +8,7 @@
   background: rgba(20, 21, 26, 0.6);
   backdrop-filter: blur(20px);
   border-right: 1px solid var(--border-color);
-  height: 100vh;
-  position: sticky;
-  top: 0;
+  height: var(--app-h);
   overflow-y: auto;
   overflow-x: hidden;
 }

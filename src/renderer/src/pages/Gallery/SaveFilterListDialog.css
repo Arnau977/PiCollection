@@ -2,7 +2,7 @@
    never leaves the screen however many filters are active. */
 .save-list-dialog {
   max-width: 520px;
-  max-height: calc(100vh - 2 * var(--space-5));
+  max-height: calc(var(--app-h) - 2 * var(--space-5));
 }
 
 .save-list-fields {

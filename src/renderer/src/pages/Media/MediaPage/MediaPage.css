@@ -1,5 +1,5 @@
 .media-page {
-  height: 100vh;
+  height: var(--app-h);
   display: flex;
   flex-direction: column;
   overflow: hidden;

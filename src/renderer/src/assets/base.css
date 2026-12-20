@@ -17,6 +17,12 @@
 }
 
 :root {
+  /* Window height left to the app: the whole viewport, minus the title strip
+     the app draws itself on Windows (set from TitleBar/titleBarSetup.ts). Pages
+     size themselves with --app-h, never 100vh. */
+  --titlebar-h: 0px;
+  --app-h: calc(100vh - var(--titlebar-h));
+
   /* Base surfaces */
   --color-background: var(--ev-c-black);
   --color-background-soft: var(--ev-c-black-soft);

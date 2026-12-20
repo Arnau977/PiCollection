@@ -22,9 +22,10 @@ export const DEFAULT_WINDOW_STATE: SavedWindowState = {
   isMaximized: false
 }
 
-// Outer window size (BrowserWindow minWidth/minHeight), frame included: on
-// Windows 11 the frame and title bar take 16 x 39 px, so this leaves about
-// 800 x 600 for the app itself - the smallest size its layouts are built for.
+// Outer window size (BrowserWindow minWidth/minHeight), frame included. It
+// leaves at least 800 x 600 for the app itself - the smallest size its layouts
+// are built for: with a native frame (16 x 39 px on Windows 11), and on Windows,
+// where the app draws its own 32 px title strip instead, 816 x 608.
 export const MIN_WIDTH = 816
 export const MIN_HEIGHT = 640
 

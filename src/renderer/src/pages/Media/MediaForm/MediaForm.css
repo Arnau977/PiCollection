@@ -435,7 +435,7 @@
   width: 296px;
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - var(--space-5) * 2);
+  max-height: calc(var(--app-h) - var(--space-5) * 2);
   background: var(--color-surface);
   border: 1px solid var(--border-color);
   border-left: 3px solid var(--accent);

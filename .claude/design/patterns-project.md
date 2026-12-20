@@ -60,6 +60,17 @@ State the ratio of every pair checked in the PR's design-council notes
 
 ## Layout
 
+- **Own title strip on Windows; pages size with `--app-h`, never `100vh`.**
+  The native title bar is hidden (`titleBarStyle: 'hidden'` + the system's
+  caption buttons via `titleBarOverlay`) and `TitleBar` draws an empty
+  32 px drag strip in `--color-background` (a DEV mark only in dev): the
+  sidebar already shows the logo and name. The document never scrolls;
+  `.app-content` does, so no scrollbar runs under the caption buttons.
+  Anything fixed to the top edge must clear `--titlebar-h` (Lightbox
+  actions), and dialogs/menus opt out of the drag region (`main.css`).
+  Where: `src/renderer/src/components/TitleBar/`, `src/shared/titleBar.ts`,
+  `src/main/index.ts`.
+
 - **Page-owned scroll region instead of `position: sticky`.** The page is
   bounded to the viewport, and only an inner `*-scroll-region` scrolls, so
   action bars, pagination and errors never scroll out of view. Sticky was
