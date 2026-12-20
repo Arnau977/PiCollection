@@ -16,7 +16,7 @@
    page scroll and take the action bar with it (same pattern as
    .gallery-page/.manage-page). */
 .add-media-page {
-  height: 100vh;
+  height: var(--app-h);
   display: flex;
   flex-direction: column;
   overflow: hidden;

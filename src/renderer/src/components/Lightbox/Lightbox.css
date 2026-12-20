@@ -27,13 +27,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-6) var(--space-5);
+  /* Clear of the title strip, whose caption buttons the OS draws on top. */
+  padding: calc(var(--titlebar-h) + var(--space-6)) var(--space-5) var(--space-6);
   animation: lightbox-fade-in 150ms ease;
 }
 
 .lightbox-actions {
   position: absolute;
-  top: var(--space-4);
+  top: calc(var(--titlebar-h) + var(--space-4));
   right: var(--space-4);
   display: flex;
   align-items: center;
@@ -63,7 +64,7 @@
 .lightbox-content img,
 .lightbox-content video {
   max-width: 100%;
-  max-height: calc(100vh - 2 * var(--space-6));
+  max-height: calc(var(--app-h) - 2 * var(--space-6));
   object-fit: contain;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);

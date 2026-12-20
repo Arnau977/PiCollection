@@ -2,18 +2,33 @@
 
 #root {
   min-height: 100vh;
+  padding-top: var(--titlebar-h);
 }
 
+/* Under the title strip's drag region, a dialog must still take clicks: a
+   drag region wins over anything painted above it unless that opts out. */
+[role='dialog'],
+[role='alertdialog'],
+[role='menu'],
+[role='listbox'] {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+/* The document itself never scrolls: a page taller than the window scrolls
+   inside .app-content, so its scrollbar starts below the title strip instead
+   of running under the caption buttons. */
 .app-shell {
   display: flex;
   align-items: stretch;
-  min-height: 100vh;
+  height: var(--app-h);
 }
 
 .app-content {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 100vh;
+  height: var(--app-h);
+  overflow-y: auto;
 }
 
 main,

@@ -19,6 +19,12 @@ import { registerMediaProtocolHandler, registerMediaProtocolScheme } from './med
 import { registerIpcHandlers } from './ipc/registerIpcHandlers'
 import { createWindowStateKeeper } from './window/windowState'
 import { MIN_WIDTH, MIN_HEIGHT } from './window/windowBounds'
+import {
+  hasOwnTitleBar,
+  TITLE_BAR_COLOR,
+  TITLE_BAR_HEIGHT,
+  TITLE_BAR_SYMBOL_COLOR
+} from '@shared/titleBar'
 import { checkForUpdates, initAutoUpdater, setUpdaterWindow } from './updater/autoUpdater'
 import { setWd14RuntimeWindow } from './ipc/wd14Runtime.handlers'
 import { setEntityEventsWindow } from './events/entityEvents'
@@ -132,6 +138,19 @@ function createWindow(): BrowserWindow {
       : process.platform === 'win32'
         ? { icon: iconIco }
         : {}),
+    // Windows: no native title bar (it repeated the sidebar's logo and name);
+    // the renderer draws a drag strip (TitleBar) and the system's own caption
+    // buttons stay over it, Snap Layouts included. macOS and Linux keep theirs.
+    ...(hasOwnTitleBar(process.platform)
+      ? {
+          titleBarStyle: 'hidden' as const,
+          titleBarOverlay: {
+            color: TITLE_BAR_COLOR,
+            symbolColor: TITLE_BAR_SYMBOL_COLOR,
+            height: TITLE_BAR_HEIGHT
+          }
+        }
+      : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false

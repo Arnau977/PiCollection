@@ -19,16 +19,20 @@ import StoragePage from './pages/Storage/StoragePage'
 import NotFoundPage from './pages/NotFound/NotFoundPage'
 import { AppHeader } from './components/AppHeader/AppHeader'
 import { ContextMenuHost } from './components/ContextMenu/ContextMenuHost'
+import { TitleBar } from './components/TitleBar/TitleBar'
 
 function AppShell(): JSX.Element {
   return (
-    <div className="app-shell">
-      <AppHeader />
-      <div className="app-content">
-        <Outlet />
+    <>
+      <TitleBar />
+      <div className="app-shell">
+        <AppHeader />
+        <div className="app-content">
+          <Outlet />
+        </div>
+        <ContextMenuHost />
       </div>
-      <ContextMenuHost />
-    </div>
+    </>
   )
 }
 

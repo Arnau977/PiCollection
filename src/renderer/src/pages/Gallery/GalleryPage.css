@@ -1,5 +1,5 @@
 .gallery-page {
-  height: 100vh;
+  height: var(--app-h);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);

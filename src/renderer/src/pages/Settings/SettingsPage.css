@@ -4,7 +4,7 @@
    (Advanced has six), same problem that pattern was already built to avoid
    elsewhere in the app. */
 .settings-page {
-  height: 100vh;
+  height: var(--app-h);
   display: flex;
   flex-direction: column;
   gap: var(--space-5);

@@ -17,11 +17,21 @@
 }
 
 :root {
+  /* Window height left to the app: the whole viewport, minus the title strip
+     the app draws itself on Windows (set from TitleBar/titleBarSetup.ts). Pages
+     size themselves with --app-h, never 100vh. */
+  --titlebar-h: 0px;
+  --app-h: calc(100vh - var(--titlebar-h));
+
   /* Base surfaces */
   --color-background: var(--ev-c-black);
   --color-background-soft: var(--ev-c-black-soft);
   --color-background-mute: var(--ev-c-black-mute);
   --color-surface: #1e1f26;
+  /* The Windows title strip: a shade darker than the sidebar and the pages,
+     so the part that drags the window reads as the frame. Keep it equal to
+     TITLE_BAR_COLOR (src/shared/titleBar.ts), the caption buttons' color. */
+  --titlebar-bg: #0f1013;
   --color-surface-2: #23242c;
   --color-surface-hover: #262832;
   --color-text: var(--ev-c-text-1);

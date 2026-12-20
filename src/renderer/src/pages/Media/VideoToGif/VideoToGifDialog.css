@@ -4,7 +4,7 @@
    below the fold. */
 .video-gif-dialog {
   max-width: 560px;
-  max-height: calc(100vh - var(--space-5) * 2);
+  max-height: calc(var(--app-h) - var(--space-5) * 2);
   overflow: hidden;
 }
 

@@ -29,7 +29,7 @@
 
 .notification-popover {
   width: min(380px, calc(100vw - 2 * var(--space-4)));
-  max-height: calc(100vh - 2 * var(--space-4));
+  max-height: calc(var(--app-h) - 2 * var(--space-4));
   display: flex;
   background: var(--color-surface);
   border: 1px solid var(--border-color-strong);
