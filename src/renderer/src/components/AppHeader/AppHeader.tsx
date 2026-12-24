@@ -34,7 +34,7 @@ const MEDIA_DETAIL_PATTERN = /^\/media\/(?!add$)/
 
 export function AppHeader(): JSX.Element {
   const { t } = useTranslation()
-  const { status } = useAppUpdater()
+  const { status, appVersion } = useAppUpdater()
   const location = useLocation()
   const navigate = useNavigate()
   useEntityCacheSync()
@@ -67,7 +67,10 @@ export function AppHeader(): JSX.Element {
     <aside className="app-sidebar">
       <NavLink to={PATH.HOME} className="app-brand" end>
         <img className="app-brand-mark" src={logoUrl} alt="" width={28} height={28} />
-        <span className="app-brand-text">PiCollection</span>
+        <span className="app-brand-name">
+          <span className="app-brand-text">PiCollection</span>
+          {appVersion && <span className="app-brand-version">v{appVersion}</span>}
+        </span>
       </NavLink>
 
       <nav className="app-sidebar-nav">

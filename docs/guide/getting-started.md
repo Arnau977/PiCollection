@@ -12,8 +12,9 @@ filter a large personal collection quickly.
 2. Run it. On Windows you can pick the install folder; a desktop shortcut is
    created.
 
-From then on the app checks for new versions itself: **Settings > Advanced >
-Updates** shows the current version and lets you choose the **Stable**
+The version you're running is shown in small print next to the app's name, at
+the top of the sidebar. From then on the app checks for new versions itself:
+**Settings > Advanced > Updates** shows the current version and lets you choose the **Stable**
 channel (recommended, fully released versions) or **Beta** (earlier access to
 new features, possibly less stable). Updates are only downloaded when you say
 so.

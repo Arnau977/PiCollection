@@ -85,14 +85,17 @@ describe('AppHeader', () => {
     expect(screen.getByRole('link', { name: 'Metadata' })).toHaveAttribute('href', '/manage')
   })
 
-  it('links the brand logo to home', () => {
+  it('links the brand logo to home and shows the running version beside it', async () => {
     render(
       <MemoryRouter>
         <AppHeader />
       </MemoryRouter>
     )
 
-    expect(screen.getByRole('link', { name: 'PiCollection' })).toHaveAttribute('href', '/')
+    const version = await screen.findByText('v1.0.0')
+    const brand = screen.getByRole('link', { name: /^PiCollection/ })
+    expect(brand).toHaveAttribute('href', '/')
+    expect(brand).toContainElement(version)
   })
 
   it('leaves the update to the notification bell: no dot on Settings', () => {
