@@ -36,6 +36,22 @@
   white-space: nowrap;
 }
 
+/* Name and version share a baseline; the logo stays centered beside them. */
+.app-brand-name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Small and quiet: a glance at which build is running (Settings > Updates
+   holds the full version info and the update actions). */
+.app-brand-version {
+  font-size: 0.72rem;
+  color: var(--color-text-faint);
+  white-space: nowrap;
+}
+
 .app-sidebar-nav {
   display: flex;
   flex-direction: column;
@@ -96,6 +112,10 @@
     justify-content: center;
     padding-left: 0;
     padding-right: 0;
+  }
+
+  .app-brand-version {
+    display: none;
   }
 
   .app-brand-text {
