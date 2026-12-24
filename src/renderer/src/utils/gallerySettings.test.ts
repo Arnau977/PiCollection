@@ -24,7 +24,9 @@ describe('gallerySettings', () => {
       blurNsfw: false,
       hideNames: true,
       pageSize: 120,
-      density: 'large'
+      density: 'large',
+      shareGuard: true,
+      shareGuardMode: 'all'
     })
 
     expect(loadGalleryDefaults()).toEqual({
@@ -35,7 +37,9 @@ describe('gallerySettings', () => {
       blurNsfw: false,
       hideNames: true,
       pageSize: 120,
-      density: 'large'
+      density: 'large',
+      shareGuard: true,
+      shareGuardMode: 'all'
     })
   })
 
@@ -65,7 +69,9 @@ describe('gallerySettings', () => {
       blurNsfw: true,
       hideNames: false,
       pageSize: FALLBACK_GALLERY_DEFAULTS.pageSize,
-      density: FALLBACK_GALLERY_DEFAULTS.density
+      density: FALLBACK_GALLERY_DEFAULTS.density,
+      shareGuard: false,
+      shareGuardMode: 'nsfw'
     })
   })
 })

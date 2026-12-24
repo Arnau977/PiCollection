@@ -5,6 +5,9 @@ export const GALLERY_DEFAULTS_STORAGE_KEY = 'picollection:gallery-defaults'
 
 export type GalleryDensity = 'compact' | 'comfortable' | 'large'
 
+/** What "Hide from screen sharing" hides: the window only while an NSFW media is shown large, or always. */
+export type ShareGuardMode = 'nsfw' | 'all'
+
 export interface GalleryDefaults {
   sfw?: boolean
   type?: MediaFilters['type']
@@ -14,6 +17,9 @@ export interface GalleryDefaults {
   hideNames: boolean
   pageSize: number
   density: GalleryDensity
+  /** "Hide from screen sharing" is on (Ctrl+Shift+B). Off keeps the mode for the next time. */
+  shareGuard: boolean
+  shareGuardMode: ShareGuardMode
 }
 
 export const FALLBACK_GALLERY_DEFAULTS: GalleryDefaults = {
@@ -24,7 +30,9 @@ export const FALLBACK_GALLERY_DEFAULTS: GalleryDefaults = {
   blurNsfw: true,
   hideNames: false,
   pageSize: 60,
-  density: 'comfortable'
+  density: 'comfortable',
+  shareGuard: false,
+  shareGuardMode: 'nsfw'
 }
 
 export function loadGalleryDefaults(): GalleryDefaults {
