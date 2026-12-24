@@ -54,7 +54,8 @@ export function AppHeader(): JSX.Element {
     setDefaults({ ...defaults, shareGuard })
     setBlurToast(t(shareGuard ? 'gallery.shareGuardOn' : 'gallery.shareGuardOff'))
   }
-  useShortcut(SHORTCUTS.toggleShareGuard, toggleShareGuard)
+  // Over modals too: the Lightbox or compare view is where it's needed most.
+  useShortcut(SHORTCUTS.toggleShareGuard, toggleShareGuard, true, { evenInModal: true })
   const shareGuardStopLabel = t('nav.shareGuardStop', {
     keys: formatShortcut(SHORTCUTS.toggleShareGuard)
   })

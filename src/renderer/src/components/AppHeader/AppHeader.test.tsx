@@ -90,6 +90,23 @@ describe('AppHeader', () => {
     expect(loadGalleryDefaults().shareGuard).toBe(false)
   })
 
+  it('turns hiding from screen sharing on even over a modal such as the full-size view', () => {
+    window.localStorage.clear()
+    render(
+      <MemoryRouter>
+        <AppHeader />
+        <div role="dialog" aria-modal="true" />
+      </MemoryRouter>
+    )
+
+    fireEvent.keyDown(document.body, { key: 'B', ctrlKey: true, shiftKey: true })
+    expect(loadGalleryDefaults().shareGuard).toBe(true)
+
+    // Other shortcuts still leave the keyboard to the modal.
+    fireEvent.keyDown(document.body, { key: 'b', ctrlKey: true })
+    expect(loadGalleryDefaults().blurNsfw).toBe(true)
+  })
+
   it('links to the home, gallery, pending, metadata and settings routes', () => {
     render(
       <MemoryRouter>
