@@ -52,4 +52,41 @@ describe('ShareGuard', () => {
     expect(document.documentElement).not.toHaveAttribute('data-share-guard')
     expect(setContentProtection).toHaveBeenCalledTimes(calls)
   })
+
+  it('hides the page until the window is confirmed out of captures, so no NSFW frame slips through', async () => {
+    let confirm: () => void = () => {}
+    setContentProtection.mockImplementation((enabled: boolean) =>
+      enabled
+        ? new Promise((resolve) => (confirm = () => resolve({ success: true, data: undefined })))
+        : Promise.resolve({ success: true, data: undefined })
+    )
+    setGalleryDefaults({ ...FALLBACK_GALLERY_DEFAULTS, shareGuard: true, shareGuardMode: 'nsfw' })
+    const { rerender } = render(
+      <>
+        <ShareGuard />
+        <NsfwView />
+      </>
+    )
+    expect(document.documentElement).toHaveAttribute('data-share-guard-pending')
+
+    await act(async () => confirm())
+    expect(document.documentElement).not.toHaveAttribute('data-share-guard-pending')
+
+    // Two NSFW views, one closes: still protected, nothing to hide again.
+    rerender(
+      <>
+        <ShareGuard />
+        <NsfwView />
+        <NsfwView />
+      </>
+    )
+    rerender(
+      <>
+        <ShareGuard />
+        <NsfwView />
+      </>
+    )
+    expect(setContentProtection).toHaveBeenLastCalledWith(true)
+    expect(document.documentElement).not.toHaveAttribute('data-share-guard-pending')
+  })
 })

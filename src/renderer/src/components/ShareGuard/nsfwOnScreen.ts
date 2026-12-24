@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useSyncExternalStore } from 'react'
 
 // How many views are showing an NSFW media large right now (detail page,
 // Lightbox, edit form preview, compare, hover preview). A count, not a flag:
@@ -20,7 +20,9 @@ function subscribe(listener: () => void): () => void {
 
 /** Marks the calling view as showing an NSFW media large while `active`. */
 export function useNsfwOnScreen(active: boolean): void {
-  useEffect(() => {
+  // Layout effect: counted before the frame showing the media is painted, so
+  // ShareGuard can hide the page in that same frame.
+  useLayoutEffect(() => {
     if (!active) return
     change(1)
     return (): void => change(-1)

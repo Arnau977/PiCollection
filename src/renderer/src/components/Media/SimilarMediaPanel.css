@@ -125,8 +125,8 @@
 }
 
 /* Same as the gallery grid while "Hide from screen sharing" covers NSFW. */
-:root[data-share-guard] .similar-media-thumb-wrap.nsfw-blur img,
-:root[data-share-guard] .similar-media-thumb-wrap.nsfw-blur video {
+:root[data-share-guard] .similar-media-link .similar-media-thumb-wrap.nsfw-blur img,
+:root[data-share-guard] .similar-media-link .similar-media-thumb-wrap.nsfw-blur video {
   filter: blur(18px);
   transform: scale(1.1);
 }

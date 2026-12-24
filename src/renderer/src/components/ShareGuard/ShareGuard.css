@@ -1,0 +1,6 @@
+/* Protection is needed but main hasn't applied it yet (a frame or two): hide
+   everything, portals included (hover preview, Lightbox), so no NSFW frame
+   reaches a screen share in between. */
+:root[data-share-guard-pending] body {
+  visibility: hidden;
+}
