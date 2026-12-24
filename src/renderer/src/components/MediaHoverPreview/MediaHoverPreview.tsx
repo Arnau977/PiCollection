@@ -5,6 +5,7 @@ import type { MediaModel } from '@shared/models'
 import { splitRoute } from '../../utils/splitRoute'
 import { MediaThumb } from '../MediaThumb/MediaThumb'
 import { TAXONOMY_CATEGORIES, taxonomyOf } from '../MediaCompare/taxonomyDiff'
+import { useNsfwOnScreen } from '../ShareGuard/nsfwOnScreen'
 import './MediaHoverPreview.css'
 
 interface MediaHoverPreviewProps {
@@ -52,6 +53,8 @@ export function MediaHoverPreview({
   const timerRef = useRef<ReturnType<typeof setTimeout>>()
   const anchorRef = useRef<HTMLElement>(null)
   const taxonomy = taxonomyOf(media)
+  // An unblurred picture while open: hidden from screen shares like the detail page.
+  useNsfwOnScreen(position !== null && media.sfw !== true)
   const hasNames = TAXONOMY_CATEGORIES.some((category) => taxonomy[category].length > 0)
 
   useEffect((): (() => void) => () => clearTimeout(timerRef.current), [])

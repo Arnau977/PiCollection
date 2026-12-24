@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, renderHook, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import type { MediaModel } from '@shared/models'
 import { __resetEntityListCachesForTests } from '../../hooks/useEntityLists'
 import Media from './Media'
+import { useNsfwOnScreenCount } from '../ShareGuard/nsfwOnScreen'
 
 vi.mock('../../hooks/useSourceFolder', () => ({ useSourceFolder: () => 'D:/Pictures' }))
 
@@ -44,6 +45,25 @@ beforeEach(() => {
 })
 
 describe('Media', () => {
+  it('counts as NSFW on screen for screen sharing while it shows an NSFW media', () => {
+    const count = renderHook(() => useNsfwOnScreenCount())
+    const { rerender } = render(
+      <MemoryRouter>
+        <Media {...makeMedia({ sfw: false })} />
+      </MemoryRouter>
+    )
+    count.rerender()
+    expect(count.result.current).toBe(1)
+
+    rerender(
+      <MemoryRouter>
+        <Media {...makeMedia({ sfw: true })} />
+      </MemoryRouter>
+    )
+    count.rerender()
+    expect(count.result.current).toBe(0)
+  })
+
   it('shows the artist name under its own heading when an artist is present', () => {
     render(<Media {...makeMedia({ artist: { id: 'a1', name: 'Jane Doe' } })} />)
     expect(screen.getByRole('heading', { name: 'Artist' })).toBeInTheDocument()

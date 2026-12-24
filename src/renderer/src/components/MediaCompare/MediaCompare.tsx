@@ -10,6 +10,7 @@ import { useSourceFolder } from '../../hooks/useSourceFolder'
 import { CompareLabel } from './CompareLabel'
 import { CompareTaxonomy } from './CompareTaxonomy'
 import type { ComparedTaxonomy } from './taxonomyDiff'
+import { useNsfwOnScreen } from '../ShareGuard/nsfwOnScreen'
 import './MediaCompare.css'
 
 /** Where the file stands: already in the library, waiting in Pending, or not saved yet. */
@@ -22,6 +23,8 @@ export interface ComparedMedia {
   /** Alt text for the picture. */
   name: string
   status?: ComparedStatus
+  /** Unset counts as NSFW for "Hide from screen sharing". */
+  sfw?: boolean
   /** What the file is tagged with, listed side by side. */
   taxonomy: ComparedTaxonomy
 }
@@ -63,6 +66,7 @@ export function MediaCompare({ left, right, onClose }: MediaCompareProps): JSX.E
   const { t } = useTranslation()
   const sourceFolder = useSourceFolder()
   const [sideBySide, setSideBySide] = useState(false)
+  useNsfwOnScreen(left.sfw !== true || right.sfw !== true)
   // The zoom box: the whole stage when split, the left pane side by side
   // (the right pane mirrors it - see the wheel forwarding below).
   const stageRef = useRef<HTMLDivElement>(null)
