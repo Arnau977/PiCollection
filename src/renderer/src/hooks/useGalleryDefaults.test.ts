@@ -42,7 +42,9 @@ describe('useGalleryDefaults', () => {
       blurNsfw: false,
       hideNames: true,
       pageSize: 120,
-      density: 'large'
+      density: 'large',
+      shareGuard: false,
+      shareGuardMode: 'nsfw'
     })
   })
 })
