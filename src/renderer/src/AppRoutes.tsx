@@ -19,6 +19,7 @@ import StoragePage from './pages/Storage/StoragePage'
 import NotFoundPage from './pages/NotFound/NotFoundPage'
 import { AppHeader } from './components/AppHeader/AppHeader'
 import { ContextMenuHost } from './components/ContextMenu/ContextMenuHost'
+import { ShareGuard } from './components/ShareGuard/ShareGuard'
 import { TitleBar } from './components/TitleBar/TitleBar'
 
 function AppShell(): JSX.Element {
@@ -31,6 +32,7 @@ function AppShell(): JSX.Element {
           <Outlet />
         </div>
         <ContextMenuHost />
+        <ShareGuard />
       </div>
     </>
   )
