@@ -114,6 +114,24 @@ NSFW** on, their thumbnails stay blurred until you open them. Toggle it from
 the gallery toolbar, with `Ctrl+B` on any page, or by default in **Settings >
 General**. **Hide names** there hides the name under each thumbnail.
 
+### Hiding from screen sharing
+
+**Hide from screen sharing** keeps NSFW out of a screen share (Discord,
+Teams...) or a recording while you still see it as usual. Viewers see the
+window black, or see-through if they get your whole screen. Choose it in
+**Settings > General**:
+
+- **Only NSFW shown large**: hidden only while an NSFW media is open large -
+  the media page, the full-size view, the compare view, the edit form or
+  import queue preview, or a preview card. Meanwhile NSFW thumbnails stay
+  blurred (even with **Blur NSFW** off) and hovering no longer reveals them.
+- **Whole app**: the window is always hidden.
+
+`Ctrl+Shift+B` turns it on and off on any page with the mode you chose.
+While it's on, **Hidden from sharing** shows in the sidebar; click it to turn
+it off. Needs Windows 10 version 2004 or later; it can't stop a phone camera
+or a capture card.
+
 ## Working with several items
 
 Select thumbnails with their checkbox (or **Select all on this page**). The

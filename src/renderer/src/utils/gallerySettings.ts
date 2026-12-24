@@ -65,3 +65,8 @@ export function shareGuardLocksBlur(defaults: GalleryDefaults): boolean {
 export function effectiveBlurNsfw(defaults: GalleryDefaults): boolean {
   return defaults.blurNsfw || shareGuardLocksBlur(defaults)
 }
+
+/** Whether the window must be kept out of screen captures right now. */
+export function shouldProtect(armed: boolean, mode: ShareGuardMode, nsfwCount: number): boolean {
+  return armed && (mode === 'all' || nsfwCount > 0)
+}

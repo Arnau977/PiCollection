@@ -71,6 +71,25 @@ describe('AppHeader', () => {
     expect(screen.getByText('NSFW blur off')).toBeInTheDocument()
   })
 
+  it('turns hiding from screen sharing on with Ctrl+Shift+B, shows it in the sidebar, and turns it off from there', () => {
+    window.localStorage.clear()
+    render(
+      <MemoryRouter>
+        <AppHeader />
+      </MemoryRouter>
+    )
+    expect(screen.queryByRole('button', { name: /stop hiding from screen sharing/i })).toBeNull()
+
+    fireEvent.keyDown(document.body, { key: 'B', ctrlKey: true, shiftKey: true })
+
+    expect(loadGalleryDefaults().shareGuard).toBe(true)
+    expect(loadGalleryDefaults().blurNsfw).toBe(true)
+    expect(screen.getByText('Hidden from screen sharing')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /stop hiding from screen sharing/i }))
+    expect(loadGalleryDefaults().shareGuard).toBe(false)
+  })
+
   it('links to the home, gallery, pending, metadata and settings routes', () => {
     render(
       <MemoryRouter>

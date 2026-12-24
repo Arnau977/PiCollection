@@ -1,12 +1,7 @@
 import { useEffect } from 'react'
 import { useGalleryDefaults } from '../../hooks/useGalleryDefaults'
-import { shareGuardLocksBlur, type ShareGuardMode } from '../../utils/gallerySettings'
+import { shareGuardLocksBlur, shouldProtect } from '../../utils/gallerySettings'
 import { useNsfwOnScreenCount } from './nsfwOnScreen'
-
-/** Whether the window must be kept out of screen captures right now. */
-export function shouldProtect(armed: boolean, mode: ShareGuardMode, nsfwCount: number): boolean {
-  return armed && (mode === 'all' || nsfwCount > 0)
-}
 
 /**
  * "Hide from screen sharing": tells main when to exclude the window from

@@ -9,6 +9,8 @@
   hidden in the system tray when you sign in.
 - **Blur NSFW thumbnails**: the default for the gallery's NSFW blur (see
   [Gallery and search](gallery-and-search.md#nsfw)).
+- **Hide from screen sharing**: Off, Only NSFW shown large or Whole app (see
+  [Hiding from screen sharing](gallery-and-search.md#hiding-from-screen-sharing)).
 - **Hide names**: hides each media's name under its thumbnail.
 - **Notifications**: one switch per alert (each kind of
   [bell notification](getting-started.md#notifications), plus the notice for

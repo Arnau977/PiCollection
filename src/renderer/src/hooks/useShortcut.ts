@@ -16,6 +16,7 @@ export const SHORTCUTS = {
   previous: { key: 'ArrowLeft', alt: true },
   next: { key: 'ArrowRight', alt: true },
   toggleBlur: { key: 'b', ctrl: true },
+  toggleShareGuard: { key: 'b', ctrl: true, shift: true },
   saveAndResolve: { key: 's', ctrl: true, shift: true },
   leaveEdit: { key: 'Escape' },
   findTag: { key: 'f', ctrl: true },

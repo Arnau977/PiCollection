@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Home, Images, Inbox, Database, HardDrive, Settings } from 'lucide-react'
+import { Home, Images, Inbox, Database, HardDrive, Settings, ScreenShareOff } from 'lucide-react'
 import { PATH } from '@renderer/app.routes.const'
 // The same mark the app icons are generated from (scripts/generate-icons.mjs).
 import logoUrl from '../../../../../resources/logo.svg?url'
@@ -11,7 +11,7 @@ import { useBackupToast } from '../../hooks/useBackupToast'
 import { useAutoImportToast } from '../../hooks/useAutoImportToast'
 import { useEntityCacheSync } from '../../hooks/useEntityLists'
 import { useGalleryDefaults } from '../../hooks/useGalleryDefaults'
-import { SHORTCUTS, useShortcut } from '../../hooks/useShortcut'
+import { SHORTCUTS, formatShortcut, useShortcut } from '../../hooks/useShortcut'
 import { Toast } from '../Toast/Toast'
 import { NotificationBell } from '../NotificationTray/NotificationBell'
 import './AppHeader.css'
@@ -47,6 +47,16 @@ export function AppHeader(): JSX.Element {
     const blurNsfw = !defaults.blurNsfw
     setDefaults({ ...defaults, blurNsfw })
     setBlurToast(t(blurNsfw ? 'gallery.blurOn' : 'gallery.blurOff'))
+  })
+  // Same toast for Ctrl+Shift+B; the sidebar row below shows the state while on.
+  const toggleShareGuard = (): void => {
+    const shareGuard = !defaults.shareGuard
+    setDefaults({ ...defaults, shareGuard })
+    setBlurToast(t(shareGuard ? 'gallery.shareGuardOn' : 'gallery.shareGuardOff'))
+  }
+  useShortcut(SHORTCUTS.toggleShareGuard, toggleShareGuard)
+  const shareGuardStopLabel = t('nav.shareGuardStop', {
+    keys: formatShortcut(SHORTCUTS.toggleShareGuard)
   })
 
   // The badge stays up for as long as an update is pending, but the toast is
@@ -110,6 +120,22 @@ export function AppHeader(): JSX.Element {
         </NavLink>
       </nav>
 
+      {/* While on, a sidebar row says so and turns it off (above the bell). */}
+      {defaults.shareGuard && (
+        <button
+          type="button"
+          className="app-sidebar-link share-guard-indicator"
+          aria-pressed="true"
+          aria-label={shareGuardStopLabel}
+          title={shareGuardStopLabel}
+          onClick={toggleShareGuard}
+        >
+          <ScreenShareOff size={19} aria-hidden="true" className="share-guard-indicator-icon" />
+          <span className="app-sidebar-label" aria-hidden="true">
+            {t('nav.shareGuardIndicator')}
+          </span>
+        </button>
+      )}
       <NotificationBell />
 
       {status.state === 'available' &&

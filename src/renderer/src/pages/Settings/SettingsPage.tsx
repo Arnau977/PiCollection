@@ -10,8 +10,10 @@ import {
   RefreshCw,
   ScanSearch,
   Bug,
-  Scale
+  Scale,
+  ScreenShareOff
 } from 'lucide-react'
+import type { ShareGuardMode } from '../../utils/gallerySettings'
 import type { MediaSortableProp } from '@shared/models'
 import { useGalleryDefaults } from '../../hooks/useGalleryDefaults'
 import { useAppUpdater } from '../../hooks/useAppUpdater'
@@ -190,6 +192,34 @@ export default function SettingsPage(): JSX.Element {
                 checked={defaults.blurNsfw}
                 onChange={(e) => setDefaults({ ...defaults, blurNsfw: e.target.checked })}
               />
+            </SettingsRow>
+
+            <SettingsRow
+              icon={<ScreenShareOff size={16} aria-hidden="true" />}
+              title={t('settings.shareGuard')}
+              description={t('settings.shareGuardHint')}
+            >
+              <select
+                aria-label={t('settings.shareGuard')}
+                value={defaults.shareGuard ? defaults.shareGuardMode : 'off'}
+                onChange={(e) => {
+                  const selected = e.target.value
+                  // Off keeps the mode, for Ctrl+Shift+B to turn back on.
+                  setDefaults(
+                    selected === 'off'
+                      ? { ...defaults, shareGuard: false }
+                      : {
+                          ...defaults,
+                          shareGuard: true,
+                          shareGuardMode: selected as ShareGuardMode
+                        }
+                  )
+                }}
+              >
+                <option value="off">{t('settings.shareGuardOff')}</option>
+                <option value="nsfw">{t('settings.shareGuardNsfw')}</option>
+                <option value="all">{t('settings.shareGuardAll')}</option>
+              </select>
             </SettingsRow>
 
             <SettingsRow

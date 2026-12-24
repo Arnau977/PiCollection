@@ -183,6 +183,18 @@ describe('SettingsPage', () => {
     expect(loadGalleryDefaults().blurNsfw).toBe(false)
   })
 
+  it('sets hiding from screen sharing, keeping the mode when turned off', async () => {
+    const user = userEvent.setup()
+    renderPage()
+
+    const select = screen.getByRole('combobox', { name: /^hide from screen sharing$/i })
+    await user.selectOptions(select, 'all')
+    expect(loadGalleryDefaults()).toMatchObject({ shareGuard: true, shareGuardMode: 'all' })
+
+    await user.selectOptions(select, 'off')
+    expect(loadGalleryDefaults()).toMatchObject({ shareGuard: false, shareGuardMode: 'all' })
+  })
+
   it('defaults hide names to disabled and persists a change', async () => {
     const user = userEvent.setup()
     renderPage()

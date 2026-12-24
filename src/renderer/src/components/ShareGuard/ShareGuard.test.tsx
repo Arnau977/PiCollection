@@ -2,9 +2,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, render } from '@testing-library/react'
 import { setGalleryDefaults } from '../../hooks/useGalleryDefaults'
-import { FALLBACK_GALLERY_DEFAULTS } from '../../utils/gallerySettings'
+import { FALLBACK_GALLERY_DEFAULTS, shouldProtect } from '../../utils/gallerySettings'
 import { useNsfwOnScreen } from './nsfwOnScreen'
-import { ShareGuard, shouldProtect } from './ShareGuard'
+import { ShareGuard } from './ShareGuard'
 
 const setContentProtection = vi.fn()
 

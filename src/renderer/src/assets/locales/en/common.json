@@ -9,7 +9,9 @@
     "settings": "Settings",
     "manage": "Metadata",
     "notifications": "Notifications",
-    "storage": "Storage"
+    "storage": "Storage",
+    "shareGuardIndicator": "Hidden from sharing",
+    "shareGuardStop": "Stop hiding from screen sharing ({{keys}})"
   },
   "videoPlayer": {
     "loopSection": "Loop section",
@@ -92,6 +94,11 @@
     "defaultFilters": "Default gallery filters",
     "nsfwBlur": "Blur NSFW thumbnails",
     "nsfwBlurHint": "Thumbnails stay blurred in the gallery until you open the media.",
+    "shareGuard": "Hide from screen sharing",
+    "shareGuardHint": "Screen shares and recordings show the window black or see-through instead. Needs Windows 10 version 2004 or later. Ctrl+Shift+B turns it on and off.",
+    "shareGuardOff": "Off",
+    "shareGuardNsfw": "Only NSFW shown large",
+    "shareGuardAll": "Whole app",
     "hideNames": "Hide names",
     "hideNamesHint": "Hide each media's name under its thumbnail in the gallery.",
     "updates": "Updates",
@@ -245,6 +252,8 @@
     "blurNsfw": "Blur NSFW",
     "blurOn": "NSFW blur on",
     "blurOff": "NSFW blur off",
+    "shareGuardOn": "Hidden from screen sharing",
+    "shareGuardOff": "Visible in screen sharing",
     "title": "Your gallery",
     "mediaCount": "Media count: {{count}}",
     "addMedia": "Add media",

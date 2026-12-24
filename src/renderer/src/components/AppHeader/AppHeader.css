@@ -52,6 +52,29 @@
   white-space: nowrap;
 }
 
+/* "Hide from screen sharing" is on: a nav-link look-alike like the bell,
+   which it pushes down instead of sharing the free space with it. */
+.share-guard-indicator {
+  margin-top: auto;
+  width: 100%;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.share-guard-indicator + .notification-bell {
+  margin-top: 0;
+}
+
+/* accent-fg: 5.19:1 on the sidebar, 4.22:1 on surface-hover (icon, 3:1). */
+.share-guard-indicator-icon {
+  color: var(--accent-fg);
+}
+
 .app-sidebar-nav {
   display: flex;
   flex-direction: column;

@@ -9,7 +9,9 @@
     "settings": "Ajustes",
     "manage": "Metadatos",
     "notifications": "Notificaciones",
-    "storage": "Espacio"
+    "storage": "Espacio",
+    "shareGuardIndicator": "Oculto al compartir",
+    "shareGuardStop": "Dejar de ocultar al compartir pantalla ({{keys}})"
   },
   "videoPlayer": {
     "loopSection": "Repetir tramo",
@@ -92,6 +94,11 @@
     "defaultFilters": "Filtros por defecto de la galería",
     "nsfwBlur": "Difuminar miniaturas NSFW",
     "nsfwBlurHint": "Las miniaturas quedan difuminadas en la galería hasta que abres el media.",
+    "shareGuard": "Ocultar al compartir pantalla",
+    "shareGuardHint": "Al compartir pantalla o grabarla, la ventana sale en negro o transparente. Requiere Windows 10 versión 2004 o posterior. Ctrl+Shift+B lo activa y desactiva.",
+    "shareGuardOff": "Desactivado",
+    "shareGuardNsfw": "Solo NSFW en grande",
+    "shareGuardAll": "Toda la app",
     "hideNames": "Ocultar nombres",
     "hideNamesHint": "Oculta el nombre de cada media bajo su miniatura en la galería.",
     "updates": "Actualizaciones",
@@ -245,6 +252,8 @@
     "blurNsfw": "Difuminar NSFW",
     "blurOn": "Difuminado NSFW activado",
     "blurOff": "Difuminado NSFW desactivado",
+    "shareGuardOn": "Oculto al compartir pantalla",
+    "shareGuardOff": "Visible al compartir pantalla",
     "title": "Tu galería",
     "mediaCount": "Elementos: {{count}}",
     "addMedia": "Añadir media",

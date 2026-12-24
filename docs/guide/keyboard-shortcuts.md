@@ -7,6 +7,7 @@ the field.
 | Where | Keys | Does |
 |---|---|---|
 | Anywhere | `Ctrl+B` | Toggle NSFW blur |
+| Anywhere | `Ctrl+Shift+B` | Turn [hiding from screen sharing](gallery-and-search.md#hiding-from-screen-sharing) on/off |
 | Media page | `←` / `→` | Previous / next item |
 | Media page | `E` | Edit |
 | Media page, edit form | `Ctrl+F` | [Find a tag](viewing-media.md#finding-a-tag) on this item (`Esc` closes it) |
