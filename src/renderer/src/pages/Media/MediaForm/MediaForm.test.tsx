@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, renderHook, screen, within } from '@testing-library/react'
+import { useNsfwOnScreenCount } from '../../../components/ShareGuard/nsfwOnScreen'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { CharacterModel } from '@shared/models'
@@ -84,6 +85,19 @@ beforeEach(() => {
 })
 
 describe('MediaForm initialFile', () => {
+  it('counts as NSFW on screen for screen sharing while the previewed file is not marked SFW', () => {
+    const count = renderHook(() => useNsfwOnScreenCount())
+    renderForm({ initialFile: { route: '/pics/a.png', name: 'a', type: 'image' } })
+    const sfw = screen.getByRole('checkbox', { name: 'Safe for work' })
+    if ((sfw as HTMLInputElement).checked) fireEvent.click(sfw)
+    count.rerender()
+    expect(count.result.current).toBe(1)
+
+    fireEvent.click(sfw)
+    count.rerender()
+    expect(count.result.current).toBe(0)
+  })
+
   it('hides the file input and preloads name/type/route from initialFile', async () => {
     const { container } = renderForm({
       initialFile: { route: '/pics/sunset.png', name: 'sunset', type: 'image' }

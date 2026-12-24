@@ -2,6 +2,7 @@
 import { describe, expect, it, beforeEach } from 'vitest'
 import {
   FALLBACK_GALLERY_DEFAULTS,
+  effectiveBlurNsfw,
   loadGalleryDefaults,
   saveGalleryDefaults
 } from './gallerySettings'
@@ -24,7 +25,9 @@ describe('gallerySettings', () => {
       blurNsfw: false,
       hideNames: true,
       pageSize: 120,
-      density: 'large'
+      density: 'large',
+      shareGuard: true,
+      shareGuardMode: 'all'
     })
 
     expect(loadGalleryDefaults()).toEqual({
@@ -35,7 +38,9 @@ describe('gallerySettings', () => {
       blurNsfw: false,
       hideNames: true,
       pageSize: 120,
-      density: 'large'
+      density: 'large',
+      shareGuard: true,
+      shareGuardMode: 'all'
     })
   })
 
@@ -65,7 +70,17 @@ describe('gallerySettings', () => {
       blurNsfw: true,
       hideNames: false,
       pageSize: FALLBACK_GALLERY_DEFAULTS.pageSize,
-      density: FALLBACK_GALLERY_DEFAULTS.density
+      density: FALLBACK_GALLERY_DEFAULTS.density,
+      shareGuard: false,
+      shareGuardMode: 'nsfw'
     })
+  })
+
+  it('blurs NSFW in the grid while hiding NSFW from screen shares, even with the blur off', () => {
+    const base = { ...FALLBACK_GALLERY_DEFAULTS, blurNsfw: false }
+    expect(effectiveBlurNsfw({ ...base, shareGuard: true, shareGuardMode: 'nsfw' })).toBe(true)
+    expect(effectiveBlurNsfw({ ...base, shareGuard: false, shareGuardMode: 'nsfw' })).toBe(false)
+    expect(effectiveBlurNsfw({ ...base, shareGuard: true, shareGuardMode: 'all' })).toBe(false)
+    expect(effectiveBlurNsfw({ ...base, blurNsfw: true })).toBe(true)
   })
 })

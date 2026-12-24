@@ -84,6 +84,7 @@ export function SimilarMediaWarning({
                         src: toMediaUrl(media.route),
                         route: media.route,
                         name: splitRoute(media.route).fileName,
+                        sfw: media.sfw,
                         status: media.pendingTagging ? 'pending' : 'library',
                         taxonomy: taxonomyOf(media)
                       })

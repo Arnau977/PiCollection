@@ -24,6 +24,7 @@ import { MediaFileInfo } from './MediaFileInfo'
 import { SimilarMediaPanel } from './SimilarMediaPanel'
 import { TagChip } from './TagChip'
 import { autoTagProperties, useAutoTags } from '../../hooks/useAutoTags'
+import { useNsfwOnScreen } from '../ShareGuard/nsfwOnScreen'
 import './Media.css'
 
 interface MediaProps extends MediaModel {
@@ -67,6 +68,8 @@ export default function Media({
   const seriesTree = buildAncestorAwareEntityTree(series, allSeries)
   const charactersTree = buildAncestorAwareEntityTree(characters, allCharacters)
   const showNavZones = Boolean(onNavigate)
+  // The detail page and its Lightbox: shown large, so hidden from screen shares.
+  useNsfwOnScreen(!sfw)
 
   return (
     <div className="media-detail">
@@ -251,7 +254,7 @@ export default function Media({
         )}
 
         <SimilarMediaPanel
-          media={{ id, route, name, type, pendingTagging, characters, series, tags }}
+          media={{ id, route, name, type, sfw, pendingTagging, characters, series, tags }}
         />
       </div>
     </div>

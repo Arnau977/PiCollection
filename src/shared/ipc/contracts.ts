@@ -330,7 +330,8 @@ export const IPC = {
     getAppVersion: 'system:get-app-version',
     restartApp: 'system:restart-app',
     getAutoStart: 'system:get-auto-start',
-    setAutoStart: 'system:set-auto-start'
+    setAutoStart: 'system:set-auto-start',
+    setContentProtection: 'system:set-content-protection'
   },
   backup: {
     export: 'backup:export',

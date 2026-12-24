@@ -106,6 +106,17 @@ export function registerSystemHandlers(): void {
     })
   )
 
+  // "Hide from screen sharing" (components/ShareGuard): the renderer decides
+  // when; the OS keeps the window out of captures and screen shares
+  // (WDA_EXCLUDEFROMCAPTURE on Windows 10 2004+). Whole window only.
+  ipcMain.handle(
+    IPC.system.setContentProtection,
+    ipcHandler(IPC.system.setContentProtection, z.boolean(), async (enabled) => {
+      const window = BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0]
+      window?.setContentProtection(enabled)
+    })
+  )
+
   ipcMain.handle(
     IPC.system.getAppVersion,
     ipcHandler(IPC.system.getAppVersion, z.void(), async () => app.getVersion())

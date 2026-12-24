@@ -16,6 +16,7 @@ export const SHORTCUTS = {
   previous: { key: 'ArrowLeft', alt: true },
   next: { key: 'ArrowRight', alt: true },
   toggleBlur: { key: 'b', ctrl: true },
+  toggleShareGuard: { key: 'b', ctrl: true, shift: true },
   saveAndResolve: { key: 's', ctrl: true, shift: true },
   leaveEdit: { key: 'Escape' },
   findTag: { key: 'f', ctrl: true },
@@ -64,9 +65,15 @@ export function ariaShortcut(shortcut: Shortcut): string {
  * Escape there leaves the field, so a second Escape reaches the shortcut
  * (typing a tag and pressing Esc twice exits) - and every shortcut is
  * ignored while a modal dialog (confirm, lightbox, compare) is open - those
- * own the keyboard.
+ * own the keyboard. `evenInModal` lifts that last rule for a shortcut that
+ * must work over anything (hiding from screen sharing over the Lightbox).
  */
-export function useShortcut(shortcut: Shortcut, handler: () => void, enabled = true): void {
+export function useShortcut(
+  shortcut: Shortcut,
+  handler: () => void,
+  enabled = true,
+  { evenInModal = false }: { evenInModal?: boolean } = {}
+): void {
   const handlerRef = useRef(handler)
   handlerRef.current = handler
   const { key, ctrl, shift, alt } = shortcut
@@ -80,11 +87,11 @@ export function useShortcut(shortcut: Shortcut, handler: () => void, enabled = t
         if (e.key === 'Escape') target.blur()
         return
       }
-      if (document.querySelector('[aria-modal="true"]')) return
+      if (!evenInModal && document.querySelector('[aria-modal="true"]')) return
       e.preventDefault()
       handlerRef.current()
     }
     document.addEventListener('keydown', handleKeyDown)
     return (): void => document.removeEventListener('keydown', handleKeyDown)
-  }, [enabled, key, ctrl, shift, alt])
+  }, [enabled, evenInModal, key, ctrl, shift, alt])
 }

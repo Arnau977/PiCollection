@@ -37,7 +37,11 @@ import {
   useTags
 } from '../../hooks/useEntityLists'
 import { useAppliedFilterLists } from './useAppliedFilterLists'
-import type { GalleryDensity } from '../../utils/gallerySettings'
+import {
+  effectiveBlurNsfw,
+  shareGuardLocksBlur,
+  type GalleryDensity
+} from '../../utils/gallerySettings'
 import './GalleryPage.css'
 
 // Kept in sync with the CSS animation duration on .gallery-return-highlight
@@ -480,7 +484,8 @@ const GalleryPage: React.FC = () => {
             ) : (
               <Gallery
                 media={media}
-                blurNsfw={defaults.blurNsfw}
+                blurNsfw={effectiveBlurNsfw(defaults)}
+                blurLocked={shareGuardLocksBlur(defaults)}
                 hideNames={defaults.hideNames}
                 density={defaults.density}
                 selectedIds={selectedIds}

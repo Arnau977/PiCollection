@@ -28,6 +28,7 @@ function renderPanel(mediaId = '1'): ReturnType<typeof render> {
           route: '/pics/1.png',
           name: 'This picture',
           type: 'image',
+          sfw: true,
           pendingTagging: false
         }}
       />

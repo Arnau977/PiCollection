@@ -11,6 +11,7 @@ import { splitRoute } from '../../../utils/splitRoute'
 import type { ComparedTaxonomy } from '../../../components/MediaCompare/taxonomyDiff'
 import type { InitialFile, QueueInfo } from './MediaForm.types'
 import { EditedMediaSimilarWarning, SimilarMediaWarning } from './SimilarMediaWarning'
+import { useNsfwOnScreen } from '../../../components/ShareGuard/nsfwOnScreen'
 
 /**
  * Where the file lives on disk - file name first (what the user recognizes),
@@ -87,6 +88,9 @@ export function MediaFormFileGroup({
       : !isEditing && input.route
         ? { src: toMediaUrl(input.route), type: input.type, alt: '', route: input.route }
         : null
+  // Follows the form's SFW toggle, not the saved media: unticking it hides
+  // the preview from screen shares at once.
+  useNsfwOnScreen(previewMedia !== null && input.sfw !== true)
 
   return (
     <div className="media-form-group">
