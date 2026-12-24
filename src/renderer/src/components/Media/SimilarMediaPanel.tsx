@@ -5,6 +5,7 @@ import { Columns2 } from 'lucide-react'
 import { PATH } from '../../app.routes.const'
 import { useSimilarMedia } from '../../hooks/useSimilarMedia'
 import { useGalleryDefaults } from '../../hooks/useGalleryDefaults'
+import { effectiveBlurNsfw, shareGuardLocksBlur } from '../../utils/gallerySettings'
 import { MediaThumb } from '../MediaThumb/MediaThumb'
 import { MediaCompare, type ComparedMedia } from '../MediaCompare/MediaCompare'
 import { toCompared, type ComparableMedia } from '../MediaCompare/toCompared'
@@ -30,7 +31,7 @@ export function SimilarMediaPanel({ media: current }: SimilarMediaPanelProps): J
       <h2>{t('media.similarMedia')}</h2>
       <ul className="similar-media-grid">
         {data.map(({ media, relation }) => {
-          const blurred = defaults.blurNsfw && !media.sfw
+          const blurred = effectiveBlurNsfw(defaults) && !media.sfw
           return (
             <li key={media.id}>
               <Link
@@ -46,7 +47,15 @@ export function SimilarMediaPanel({ media: current }: SimilarMediaPanelProps): J
                   }
                 >
                   <MediaThumb type={media.type} route={media.route} alt={media.name} />
-                  {blurred && <span className="nsfw-blur-overlay">{t('media.revealNsfw')}</span>}
+                  {blurred && (
+                    <span className="nsfw-blur-overlay">
+                      {t(
+                        shareGuardLocksBlur(defaults)
+                          ? 'media.nsfwHiddenWhileSharing'
+                          : 'media.revealNsfw'
+                      )}
+                    </span>
+                  )}
                   {/* Listed because one was made from the other, not for looking alike. */}
                   {relation && (
                     <span className="similar-media-relation" aria-hidden="true">

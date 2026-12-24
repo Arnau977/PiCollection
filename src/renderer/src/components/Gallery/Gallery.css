@@ -93,6 +93,18 @@
   opacity: 0;
 }
 
+/* "Hide from screen sharing" (NSFW only) is on: viewers would see a hover
+   reveal, so the blur and its overlay stay (ShareGuard sets the attribute). */
+:root[data-share-guard] .media-card .thumb-wrap.nsfw-blur img,
+:root[data-share-guard] .media-card .thumb-wrap.nsfw-blur video {
+  filter: blur(18px);
+  transform: scale(1.1);
+}
+
+:root[data-share-guard] .media-card .nsfw-blur-overlay {
+  opacity: 1;
+}
+
 .media-card .media-card-name {
   padding: var(--space-2) var(--space-3);
   font-size: 0.85rem;

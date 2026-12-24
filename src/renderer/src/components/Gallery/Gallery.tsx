@@ -17,6 +17,8 @@ const DENSITY_THUMB_MIN: Record<GalleryDensity, string> = {
 interface GalleryProps {
   media: MediaModel[]
   blurNsfw?: boolean
+  /** "Hide from screen sharing" keeps the blur on hover (see shareGuardLocksBlur). */
+  blurLocked?: boolean
   hideNames?: boolean
   density?: GalleryDensity
   selectedIds?: Set<string>
@@ -29,6 +31,7 @@ interface GalleryProps {
 export default function Gallery({
   media,
   blurNsfw = false,
+  blurLocked = false,
   hideNames = false,
   density = 'comfortable',
   selectedIds,
@@ -115,7 +118,11 @@ export default function Gallery({
                   alt={item.name}
                   isAiGenerated={item.isAiGenerated}
                 />
-                {blurred && <span className="nsfw-blur-overlay">{t('media.revealNsfw')}</span>}
+                {blurred && (
+                  <span className="nsfw-blur-overlay">
+                    {t(blurLocked ? 'media.nsfwHiddenWhileSharing' : 'media.revealNsfw')}
+                  </span>
+                )}
               </div>
               {!hideNames && (
                 <p className="media-card-name" title={item.name}>

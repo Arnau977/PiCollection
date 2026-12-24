@@ -6,6 +6,7 @@ import type { StatsSummary } from '@shared/models'
 import Gallery from '../../components/Gallery/Gallery'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useGalleryDefaults } from '../../hooks/useGalleryDefaults'
+import { effectiveBlurNsfw, shareGuardLocksBlur } from '../../utils/gallerySettings'
 import { itemCountForColumns } from '../../utils/fillRows'
 import { StatsBarList } from './StatsBarList'
 import { useShowAutoTags } from './useShowAutoTags'
@@ -106,7 +107,8 @@ export default function HomePage(): JSX.Element {
         ) : (
           <Gallery
             media={recentMedia}
-            blurNsfw={defaults.blurNsfw}
+            blurNsfw={effectiveBlurNsfw(defaults)}
+            blurLocked={shareGuardLocksBlur(defaults)}
             hideNames={defaults.hideNames}
           />
         )}

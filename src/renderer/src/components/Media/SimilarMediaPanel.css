@@ -123,3 +123,14 @@
 .similar-media-link:focus-visible .nsfw-blur-overlay {
   opacity: 0;
 }
+
+/* Same as the gallery grid while "Hide from screen sharing" covers NSFW. */
+:root[data-share-guard] .similar-media-thumb-wrap.nsfw-blur img,
+:root[data-share-guard] .similar-media-thumb-wrap.nsfw-blur video {
+  filter: blur(18px);
+  transform: scale(1.1);
+}
+
+:root[data-share-guard] .similar-media-thumb-wrap .nsfw-blur-overlay {
+  opacity: 1;
+}

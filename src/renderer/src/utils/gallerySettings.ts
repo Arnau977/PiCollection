@@ -50,3 +50,18 @@ export function loadGalleryDefaults(): GalleryDefaults {
 export function saveGalleryDefaults(defaults: GalleryDefaults): void {
   window.localStorage.setItem(GALLERY_DEFAULTS_STORAGE_KEY, JSON.stringify(defaults))
 }
+
+/**
+ * While "Hide from screen sharing" covers only NSFW shown large, the grid
+ * must not show it either: it stays blurred (blur setting or not) and hover
+ * no longer lifts the blur (`html[data-share-guard]`, set by ShareGuard).
+ * The whole-app mode hides the window anyway, so it changes nothing here.
+ */
+export function shareGuardLocksBlur(defaults: GalleryDefaults): boolean {
+  return defaults.shareGuard && defaults.shareGuardMode === 'nsfw'
+}
+
+/** The blur the grid applies, as opposed to the stored "Blur NSFW" setting. */
+export function effectiveBlurNsfw(defaults: GalleryDefaults): boolean {
+  return defaults.blurNsfw || shareGuardLocksBlur(defaults)
+}
