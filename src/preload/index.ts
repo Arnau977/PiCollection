@@ -171,7 +171,9 @@ export const api = {
     getAutoStart: (): Promise<IpcResult<AutoStartStatus>> =>
       ipcRenderer.invoke(IPC.system.getAutoStart),
     setAutoStart: (enabled: boolean): Promise<IpcResult<AutoStartStatus>> =>
-      ipcRenderer.invoke(IPC.system.setAutoStart, enabled)
+      ipcRenderer.invoke(IPC.system.setAutoStart, enabled),
+    setContentProtection: (enabled: boolean): Promise<IpcResult<void>> =>
+      ipcRenderer.invoke(IPC.system.setContentProtection, enabled)
   },
   backup: {
     export: (gallerySettings: unknown): Promise<IpcResult<BackupExportResult>> =>
